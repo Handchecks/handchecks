@@ -16,7 +16,7 @@ import logo32 from "@/assets/opt/logo-3-3-v2.webp";
 
 const CLIENTS = [
   { handle: "@moroccan_brothers", followers: 15, views: 3, image: moroccanBrothers },
-  { handle: "@sofian.immobilier", followers: 5, views: 1, image: sofian },
+  { handle: "@sofian.immobilier", followers: 10, views: 2, image: sofian },
 ];
 
 // Scattered "cloud" placement: x/y in % of the cloud box, size in % of its width.
