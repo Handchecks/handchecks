@@ -56,9 +56,27 @@ export const content = {
       title: "Results, measured.",
       note: "",
       items: [
-        { value: 500, suffix: "+", label: "Videos created" },
-        { value: 20, suffix: "+", label: "Brands managed" },
-        { value: 400, suffix: "+", label: "Leads generated" },
+        {
+          scale: "millions",
+          perClient: true,
+          value: "Millions",
+          suffix: "",
+          label: "of views generated per client",
+        },
+        {
+          scale: "thousands",
+          perClient: true,
+          value: "Thousands",
+          suffix: "",
+          label: "of followers gained per client",
+        },
+        {
+          scale: "hundreds",
+          perClient: true,
+          value: "Hundreds",
+          suffix: "",
+          label: "of qualified leads generated per client",
+        },
       ],
     },
     clients: {
@@ -130,9 +148,27 @@ export const content = {
       title: "Des résultats mesurés.",
       note: "",
       items: [
-        { value: 500, suffix: "+", label: "Vidéos créées" },
-        { value: 20, suffix: "+", label: "Marques accompagnées" },
-        { value: 400, suffix: "+", label: "Leads générés" },
+        {
+          scale: "millions",
+          perClient: true,
+          value: "Millions",
+          suffix: "",
+          label: "de vues générées par client",
+        },
+        {
+          scale: "thousands",
+          perClient: true,
+          value: "Milliers",
+          suffix: "",
+          label: "d'abonnés gagnés par client",
+        },
+        {
+          scale: "hundreds",
+          perClient: true,
+          value: "Centaines",
+          suffix: "",
+          label: "de leads qualifiés générés par client",
+        },
       ],
     },
     clients: {

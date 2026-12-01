@@ -2,14 +2,13 @@ import { Reveal } from "./Reveal";
 import { useLang } from "@/lib/i18n";
 import { useCountUp, useInViewOnce } from "@/lib/motion";
 
-function Counter({ value, suffix }: { value: number; suffix: string }) {
+function Counter({ value, suffix }: { value: number | string; suffix: string }) {
   const { ref, inView } = useInViewOnce<HTMLSpanElement>("-60px");
-  const display = useCountUp(value, inView);
+  const display = useCountUp(typeof value === "number" ? value : 0, inView);
 
   return (
     <span ref={ref} className="tabular-nums">
-      {display}
-      {suffix}
+      {typeof value === "number" ? `${display}${suffix}` : value}
     </span>
   );
 }
@@ -33,7 +32,7 @@ export function Stats() {
           {t.stats.items.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.1}>
               <div className="border-t border-white/15 pt-6">
-                <div className="text-5xl font-semibold sm:text-6xl">
+                <div className="text-4xl font-semibold sm:text-6xl">
                   <Counter value={s.value} suffix={s.suffix} />
                 </div>
                 <p className="mt-3 text-sm text-white/55">{s.label}</p>
