@@ -71,9 +71,9 @@ export const content = {
           label: "of followers gained per client",
         },
         {
-          scale: "hundreds",
+          scale: "thousands",
           perClient: true,
-          value: "Hundreds",
+          value: "Thousands",
           suffix: "",
           label: "of qualified leads generated per client",
         },
@@ -163,9 +163,9 @@ export const content = {
           label: "d'abonnés gagnés par client",
         },
         {
-          scale: "hundreds",
+          scale: "thousands",
           perClient: true,
-          value: "Centaines",
+          value: "Milliers",
           suffix: "",
           label: "de leads qualifiés générés par client",
         },
