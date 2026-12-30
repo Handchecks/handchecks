@@ -15,8 +15,8 @@ import logo62 from "@/assets/opt/logo-6-3-v2.webp";
 import logo32 from "@/assets/opt/logo-3-3-v2.webp";
 
 const CLIENTS = [
-  { handle: "@moroccan_brothers", followers: 15, views: 3, image: moroccanBrothers },
-  { handle: "@sofian.immobilier", followers: 20, views: 2, image: sofian },
+  { handle: "@moroccan_brothers", followers: 15, views: 3, image: moroccanBrothers, url: "https://www.instagram.com/moroccan_brothers/" },
+  { handle: "@sofian.immobilier", followers: 20, views: 2, image: sofian, url: "https://www.instagram.com/sofian.immobilier/" },
 ];
 
 // Scattered "cloud" placement: x/y in % of the cloud box, size in % of its width.
@@ -49,10 +49,12 @@ function ClientPanel({
   c,
   followersLabel,
   viewsLabel,
+  instagramLabel,
 }: {
   c: (typeof CLIENTS)[number];
   followersLabel: string;
   viewsLabel: string;
+  instagramLabel: string;
 }) {
   return (
     <div className="flex w-screen shrink-0 items-center justify-center px-6">
@@ -80,6 +82,19 @@ function ClientPanel({
             {viewsLabel}
           </p>
           <p className="mt-8 text-xl font-medium sm:text-2xl">{c.handle}</p>
+          <a
+            href={c.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-80"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="h-4 w-4">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+            </svg>
+            {instagramLabel}
+          </a>
         </div>
       </div>
     </div>
@@ -167,6 +182,7 @@ export function Clients() {
   const { t, lang } = useLang();
   const followersLabel = lang === "fr" ? "FOLLOWERS" : "followers";
   const viewsLabel = lang === "fr" ? "vues" : "views";
+  const instagramLabel = lang === "fr" ? "Voir leur Instagram" : "View their Instagram";
   const trackRef = useRef<HTMLDivElement>(null);
   const slideRef = useRef<HTMLDivElement>(null);
   const [reduced, setReduced] = useState(false);
@@ -217,7 +233,7 @@ export function Clients() {
       {reduced ? (
         <div className="mx-auto flex max-w-6xl flex-col gap-20 px-6 py-24">
           {CLIENTS.map((c) => (
-            <ClientPanel key={c.handle} c={c} followersLabel={followersLabel} viewsLabel={viewsLabel} />
+            <ClientPanel key={c.handle} c={c} followersLabel={followersLabel} viewsLabel={viewsLabel} instagramLabel={instagramLabel} />
           ))}
           <LogoCloud />
           <p className="whitespace-pre-line text-center text-4xl font-bold">{t.clients.more}</p>
@@ -232,6 +248,7 @@ export function Clients() {
                   c={c}
                   followersLabel={followersLabel}
                   viewsLabel={viewsLabel}
+                  instagramLabel={instagramLabel}
                 />
               ))}
               <div className="flex w-screen shrink-0 flex-col items-center justify-center gap-12 px-6">

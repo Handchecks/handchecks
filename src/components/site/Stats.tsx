@@ -28,7 +28,7 @@ export function Stats() {
           </h2>
         </Reveal>
 
-        <div className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-x-8 gap-y-12 sm:grid-cols-2">
           {t.stats.items.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.1}>
               <div className="border-t border-white/15 pt-6">
